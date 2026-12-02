@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.mybatis_demo2.bean.Empmapper">
+    <!--> namespace:编写mapper接口的全类名，代表，这个xml文件和这个mapper接口进行绑定 <-->
+
+<!--Emp selectById(Integer id);
+    自定义类型要写全限定名
+    #{id} 相当于 ？ 是占位符
+-->
+    <select id = "selectById" resultType= "com.example.mybatis_demo2.bean.Emp"> select *
+                               from t_emp
+                               where id = #{id}; </select>
+</mapper>
