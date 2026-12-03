@@ -7,7 +7,30 @@
     自定义类型要写全限定名
     #{id} 相当于 ？ 是占位符
 -->
-    <select id = "selectById" resultType= "com.example.mybatis_demo2.bean.Emp"> select *
-                               from t_emp
-                               where id = #{id}; </select>
+<!--    查询接口的实现-->
+    <select id="selectById" resultType="Emp">
+
+        select id, emp_name as empName, age, emp_salary as empSalary
+        from t_emp
+        where id = #{id}
+    </select>
+<!--        insert的实现-->
+
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+
+        insert into t_emp(emp_name, age, emp_salary) values (#{empName},#{age},#{empSalary});
+    </insert>
+
+    <update id="update">
+        update t_emp
+        <set>
+            <if test = "empName != null"> emp_name = #{empName},</if>
+            <if test = "age != null"> age = #{age},</if>
+            <if test = "empSalary != null">emp_salary = #{empSalary},</if>
+        </set>
+        where id = #{id}
+    </update>
+    <delete id="deleteById">
+        delete from t_emp where id = #{id};
+    </delete>
 </mapper>
