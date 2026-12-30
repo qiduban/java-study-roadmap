@@ -116,3 +116,7 @@
 进度109：摸索搭建多agent工作流（这两天有点倦怠，后续会调整过来）2026.12.18
 进度110：应付完学校期末周，开始spring boot的相关学习2026.12.28
 进度111：spring的组件和容器，@sersive，@Component，@Profile的知识点了解2026.12.29
+进度112:IoC 容器启动与取 Bean：在 Spring01IocApplication.java 中掌握了启动 ApplicationContext、查看容器内所有 Bean 名称，以及按类型和按自定义名称获取 Bean。
+配置类 + @Bean 手动注册：在 AppConfig.java 中理解了 @Configuration 本身也是组件，并学会用 @Bean 为外部/普通类（ProductService、OrderService）注册 Bean、自定义名称，以及把同一个类注册为多个独立实例。
+四大分层扫描注解：分别用 @Controller（UserController.java）、@Service（UserService.java）、@Repository（UserRepository.java）和 @Component（UserNameFormatter.java）划分了控制层、业务层、数据层与通用组件。
+构造器自动注入：用单构造方法（省略 @Autowired）把 UserController → UserService → UserRepository / UserNameFormatter 整条调用链交给 Spring 自动装配并跑通了查询与格式化流程。2026.12.29
