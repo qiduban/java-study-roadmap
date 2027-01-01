@@ -120,3 +120,4 @@
 配置类 + @Bean 手动注册：在 AppConfig.java 中理解了 @Configuration 本身也是组件，并学会用 @Bean 为外部/普通类（ProductService、OrderService）注册 Bean、自定义名称，以及把同一个类注册为多个独立实例。
 四大分层扫描注解：分别用 @Controller（UserController.java）、@Service（UserService.java）、@Repository（UserRepository.java）和 @Component（UserNameFormatter.java）划分了控制层、业务层、数据层与通用组件。
 构造器自动注入：用单构造方法（省略 @Autowired）把 UserController → UserService → UserRepository / UserNameFormatter 整条调用链交给 Spring 自动装配并跑通了查询与格式化流程。2026.12.29
+1111
